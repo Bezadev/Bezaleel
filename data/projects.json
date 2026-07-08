@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1704067200000",
+    "title": "E-Commerce Platform",
+    "description": "A modern e-commerce website built with React and Node.js, featuring real-time inventory management and payment processing.",
+    "longDescription": "A full-stack e-commerce platform with user authentication, product browsing, shopping cart, and secure checkout. Features real-time inventory updates, order tracking, and admin dashboard for managing products and orders.",
+    "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80",
+    "category": "Web Apps",
+    "technologies": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "features": [
+      "User authentication and profiles",
+      "Product browsing and search",
+      "Shopping cart with real-time updates",
+      "Secure payment processing",
+      "Order tracking system",
+      "Admin dashboard"
+    ],
+    "github_url": "https://github.com/user/ecommerce-platform",
+    "demo_url": "https://ecommerce-demo.com",
+    "featured": true,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "1704153600000",
+    "title": "Personal Blog",
+    "description": "A sleek blogging platform with markdown support, dark mode, and SEO optimization.",
+    "longDescription": "A high-performance blogging platform built with Next.js and TypeScript. Features include markdown editor, syntax highlighting, dark mode toggle, and automatic SEO optimization for better search visibility.",
+    "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80",
+    "category": "Websites",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Markdown"
+    ],
+    "features": [
+      "Markdown editor",
+      "Code syntax highlighting",
+      "Dark mode",
+      "SEO optimization",
+      "Social sharing",
+      "Comment system"
+    ],
+    "github_url": "https://github.com/user/personal-blog",
+    "demo_url": "https://blog-demo.com",
+    "featured": false,
+    "created_at": "2024-01-02T00:00:00Z"
+  },
+  {
+    "id": "1704240000000",
+    "title": "Task Management App",
+    "description": "A collaborative task management tool with real-time updates and team organization features.",
+    "longDescription": "A powerful task management application designed for teams. Features include real-time collaboration, task assignments, progress tracking, deadline management, and activity logs. Built with modern web technologies for optimal performance.",
+    "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    "category": "Web Apps",
+    "technologies": [
+      "Vue.js",
+      "Firebase",
+      "Vuetify",
+      "WebSocket"
+    ],
+    "features": [
+      "Real-time collaboration",
+      "Task assignments and tracking",
+      "Deadline management",
+      "Team workspaces",
+      "Activity logs",
+      "File attachments"
+    ],
+    "github_url": "https://github.com/user/task-manager",
+    "demo_url": "https://tasks-demo.com",
+    "featured": true,
+    "created_at": "2024-01-03T00:00:00Z"
+  }
+]

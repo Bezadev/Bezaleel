@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Requests Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="portfolio.html">Portfolio Admin</a>
+      <div class="nav-links" aria-label="Dashboard navigation">
+        <a href="portfolio.html">View Site</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section requests" id="requests">
+      <div class="section-heading">
+        <p class="eyebrow">Private Dashboard</p>
+        <h2>Service requests from people who contacted you.</h2>
+      </div>
+
+      <form class="admin-login" id="adminLogin">
+        <label for="adminToken">Admin token</label>
+        <div class="admin-login-row">
+          <input id="adminToken" name="adminToken" type="password" placeholder="Paste your backend admin token" autocomplete="current-password" required>
+          <button class="btn btn-primary" type="submit">Unlock</button>
+        </div>
+        <p class="form-status" id="adminStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="dashboard-shell is-hidden" id="dashboardShell">
+        <div class="dashboard-topbar">
+          <div class="dashboard-stat">
+            <strong id="requestCount">0</strong>
+            <span>Total messages</span>
+          </div>
+          <div class="dashboard-stat">
+            <strong id="unreadCount">0</strong>
+            <span>Unread</span>
+          </div>
+          <button class="btn btn-secondary" id="lockDashboard" type="button">Lock</button>
+        </div>
+
+        <div class="dashboard-controls">
+          <label for="searchMessages">Search messages</label>
+          <input id="searchMessages" type="search" placeholder="Search name, email, or message">
+        </div>
+
+        <div class="request-list" id="requestList">
+          <article class="request-empty">
+            <h3>No requests yet</h3>
+            <p>Submitted contact messages will appear here after the backend receives them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+    const TOKEN_KEY = "portfolioAdminToken";
+    const loginForm = document.querySelector("#adminLogin");
+    const tokenInput = document.querySelector("#adminToken");
+    const adminStatus = document.querySelector("#adminStatus");
+    const dashboardShell = document.querySelector("#dashboardShell");
+    const requestList = document.querySelector("#requestList");
+    const requestCount = document.querySelector("#requestCount");
+    const unreadCount = document.querySelector("#unreadCount");
+    const searchInput = document.querySelector("#searchMessages");
+    const lockButton = document.querySelector("#lockDashboard");
+
+    let adminToken = sessionStorage.getItem(TOKEN_KEY) || "";
+
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char]));
+
+    const apiRequest = async (path, options = {}) => {
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Token": adminToken,
+          ...(options.headers || {})
+        }
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed");
+      }
+
+      return data;
+    };
+
+    const setUnlocked = (unlocked) => {
+      dashboardShell.classList.toggle("is-hidden", !unlocked);
+      loginForm.classList.toggle("is-hidden", unlocked);
+    };
+
+    const renderMessages = (data) => {
+      requestCount.textContent = data.total;
+      unreadCount.textContent = data.unread_total;
+
+      if (!data.messages.length) {
+        requestList.innerHTML = `
+          <article class="request-empty">
+            <h3>No matching messages</h3>
+            <p>Try a different search or wait for a new contact submission.</p>
+          </article>
+        `;
+        return;
+      }
+
+      requestList.innerHTML = data.messages.map((message) => {
+        const subject = encodeURIComponent(`Re: ${message.name}'s project request`);
+        const body = encodeURIComponent(`Hi ${message.name},\n\nThanks for reaching out about your project.\n\n`);
+        const statusLabel = message.is_read ? "Read" : "Unread";
+        const nextStatus = message.is_read ? "Mark unread" : "Mark read";
+
+        return `
+          <article class="request-card ${message.is_read ? "is-read" : "is-unread"}" data-id="${message.id}">
+            <div class="request-card-header">
+              <div>
+                <h3>${escapeHtml(message.name)}</h3>
+                <span>${escapeHtml(message.email)}</span>
+              </div>
+              <div class="request-meta">
+                <span>${statusLabel}</span>
+                <time datetime="${message.created_at}">${new Date(message.created_at).toLocaleString()}</time>
+              </div>
+            </div>
+            <p>${escapeHtml(message.message)}</p>
+            <div class="request-actions">
+              <a class="btn btn-primary" href="mailto:${encodeURIComponent(message.email)}?subject=${subject}&body=${body}">Respond</a>
+              <button class="btn btn-secondary" type="button" data-action="toggle-read" data-read="${message.is_read ? "0" : "1"}">${nextStatus}</button>
+              <button class="btn btn-danger" type="button" data-action="delete">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    const loadMessages = async () => {
+      adminStatus.textContent = "";
+      const query = new URLSearchParams({ search: searchInput.value.trim() });
+      const data = await apiRequest(`/api/messages?${query}`);
+      renderMessages(data);
+      setUnlocked(true);
+    };
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      adminToken = tokenInput.value.trim();
+      sessionStorage.setItem(TOKEN_KEY, adminToken);
+
+      try {
+        await loadMessages();
+      } catch (error) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        adminStatus.textContent = error.message;
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchInput.searchTimer);
+      searchInput.searchTimer = setTimeout(() => {
+        loadMessages().catch((error) => {
+          adminStatus.textContent = error.message;
+          setUnlocked(false);
+        });
+      }, 250);
+    });
+
+    requestList.addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-action]");
+      const card = event.target.closest(".request-card");
+
+      if (!button || !card) {
+        return;
+      }
+
+      const id = card.dataset.id;
+
+      try {
+        if (button.dataset.action === "toggle-read") {
+          await apiRequest(`/api/messages/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ is_read: button.dataset.read === "1" })
+          });
+        }
+
+        if (button.dataset.action === "delete") {
+          await apiRequest(`/api/messages/${id}`, { method: "DELETE" });
+        }
+
+        await loadMessages();
+      } catch (error) {
+        adminStatus.textContent = error.message;
+      }
+    });
+
+    lockButton.addEventListener("click", () => {
+      adminToken = "";
+      tokenInput.value = "";
+      sessionStorage.removeItem(TOKEN_KEY);
+      setUnlocked(false);
+    });
+
+    if (adminToken) {
+      tokenInput.value = adminToken;
+      loadMessages().catch(() => {
+        sessionStorage.removeItem(TOKEN_KEY);
+        setUnlocked(false);
+      });
+    }
+  </script>
+</body>
+</html>

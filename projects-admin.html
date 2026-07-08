@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="portfolio.html">Portfolio</a>
+      <div class="nav-links">
+        <a href="portfolio.html">View Site</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Projects</p>
+        <h2>Edit projects in portfolio.html</h2>
+      </div>
+
+      <div style="max-width: 800px;">
+        <p>Projects are stored as a JavaScript array in <code>portfolio.html</code></p>
+        
+        <h3>How to manage projects:</h3>
+        <ol>
+          <li>Open <strong>portfolio.html</strong></li>
+          <li>Find the <code>allProjects</code> array in the script section</li>
+          <li>Add, edit, or remove project objects</li>
+          <li>Save and refresh the page</li>
+        </ol>
+
+        <h3>Project Template:</h3>
+        <pre style="background: rgba(245,247,255,0.055); padding: 16px; border-radius: 8px; overflow: auto; font-size: 0.85rem;"><code>{
+  id: "1704067200000",
+  title: "Project Name",
+  description: "Short description",
+  longDescription: "Long description",
+  image: "https://...",
+  category: "Web Apps",
+  technologies: ["React", "Node.js"],
+  features: ["Feature 1"],
+  github_url: "https://github.com/...",
+  demo_url: "https://demo.com",
+  featured: false
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

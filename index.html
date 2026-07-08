@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bezaleel's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#home">Portfolio</a>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Frontend Developer & Creative Builder</p>
+        <h1> Bezaleel Emmanuel. A name to recon with</h1>
+        <p class="hero-copy">
+          I create modern websites and interfaces with clean structure, responsive layouts, and thoughtful interaction details.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Hire Me</a>
+          <a class="btn btn-secondary" href="#stack">View Skills</a>
+        </div>
+
+       <div class="hero-socials">
+         <a href="https://www.instagram.com/bezadevelops" target="_blank">
+           <i class="fab fa-instagram"></i>
+         </a>
+         <a href="https://www.linkedin.com/in/bezadevelops"
+            target="_blank">
+           <i class="fab fa-linkedin"></i>
+         </a>
+         <a href="https://x.com/Bezadevelops"
+           target="_blank">
+           <i class="fab fa-x-twitter"></i>
+         </a>
+         <a href="https://github.com/Bezadev"
+           target="_blank">
+           <i class="fab fa-github"></i>
+         </a>
+         <a href="https://wa.me/2347025079284"
+           target="_blank">
+           <i class="fab fa-whatsapp"></i>
+         </a>
+       </div>
+      </div>
+
+      <div class="hero-image-wrapper" aria-label="Portfolio highlight">
+        <!-- Animated background blobs -->
+        <div class="hero-bg-blob hero-blob-1"></div>
+        <div class="hero-bg-blob hero-blob-2"></div>
+        
+        <!-- Premium image container -->
+        <div class="hero-image-container">
+          <div class="hero-image-frame">
+            <img 
+              src="./file_00000000641871f4aa3867558ebec3b1.png" 
+              alt="Professional portfolio profile image" 
+              class="hero-image"
+              loading="lazy"
+            >
+            <!-- Gradient overlay for premium effect -->
+            <div class="hero-image-glow"></div>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metric-grid">
+          <div class="metric-item" id="projectsMetric" role="button" tabindex="0" aria-label="Click to view projects">
+            <strong id="projectCount">0</strong>
+            <span>Projects</span>
+          </div>
+          <div class="metric-item">
+            <strong id="experienceMetric">0 yrs</strong>
+           <span>Experience</span>
+          </div>
+          <div class="metric-item">
+            <strong>98.9%</strong>
+            <span>Responsive</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="section about" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">About</p>
+        <h2>Building with precision, curiosity, and a sharp eye for user experience.</h2>
+      </div>
+      <div class="about-grid">
+        <p>
+          I enjoy turning ideas into smooth, usable products. My work focuses on clarity, performance, and interfaces that help people get things done without friction.
+        </p>
+        <p>
+          From landing pages to interactive web apps, I care about the details: spacing, motion, accessibility, readable code, and strong visual hierarchy.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-heading">
+        <p class="eyebrow">Tech Stack</p>
+        <h2>Tools I use to ship modern web experiences.</h2>
+      </div>
+      <div class="stack-grid">
+        <article class="stack-card skill-html">
+          <div class="skill-title">
+            <h3>HTML5</h3>
+          </div>
+          <p>Semantic, accessible page structure.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="HTML5 skill level 97 percent">
+              <span></span>
+            </div>
+            <strong>97%</strong>
+          </div>
+        </article>
+        <article class="stack-card skill-css">
+          <div class="skill-title">
+            <h3>CSS3</h3>
+          </div>
+          <p>Responsive layouts, animations, and polished styling.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="CSS3 skill level 92 percent">
+              <span></span>
+            </div>
+            <strong>92%</strong>
+          </div>
+        </article>
+        <article class="stack-card skill-js">
+          <div class="skill-title">
+            <h3>JavaScript</h3>
+          </div>
+          <p>Interactive behavior and dynamic user flows.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="JavaScript skill level 80 percent">
+              <span></span>
+            </div>
+            <strong>80%</strong>
+          </div>
+        </article>
+        <article class="stack-card skill-react">
+          <div class="skill-title">
+            <h3>React</h3>
+          </div>
+          <p>Component-driven interfaces for scalable apps.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="React skill level 56 percent">
+              <span></span>
+            </div>
+            <strong>56%</strong>
+          </div>
+        </article>
+        <article class="stack-card skill-git">
+          <div class="skill-title">
+            <h3>Git</h3>
+          </div>
+          <p>Clean version control and collaboration workflow.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="Git skill level 70 percent">
+              <span></span>
+            </div>
+            <strong>70%</strong>
+          </div>
+        </article>
+        <article class="stack-card skill-ui">
+          <div class="skill-title">
+            <h3>UI Design</h3>
+          </div>
+          <p>Sharp layouts with strong visual direction.</p>
+          <div class="skill-progress">
+            <div class="skill-meter" aria-label="UI Design skill level 88 percent">
+              <span></span>
+            </div>
+            <strong>88%</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="section-heading">
+        <p class="eyebrow">Projects</p>
+        <h2>Works I'm proud of.</h2>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="projects-search-container">
+       <input 
+          type="text" 
+          id="projectSearch" 
+          placeholder="Search projects..." 
+          class="project-search-input"
+          aria-label="Search projects by title"
+        > 
+      </div>
+
+      <!-- <div class="projects-filters">
+        <button class="filter-btn filter-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="websites">Websites</button>
+        <button class="filter-btn" data-filter="web-apps">Web Apps</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="javascript">JavaScript</button>
+        <button class="filter-btn" data-filter="react">React</button>
+        <button class="filter-btn" data-filter="API">API</button>
+        <button class="filter-btn" data-filter="ui-ux">UI/UX</button>
+      </div> -->
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+        <!-- empty -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="projectsEmpty" class="projects-empty is-hidden">
+        <p>No projects match your search.</p>
+      </div>
+    </section>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="project-modal is-hidden">
+      <div class="project-modal-backdrop"></div>
+      <div class="project-modal-content">
+        <button class="project-modal-close" aria-label="Close project details">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="project-modal-scroll">
+          <div class="project-modal-image">
+            <img id="modalProjectImage" src="" alt="" loading="lazy">
+          </div>
+          <div class="project-modal-body">
+            <div class="project-modal-header">
+              <h2 id="modalProjectTitle"></h2>
+              <div id="modalProjectBadges" class="project-badges"></div>
+            </div>
+            <p id="modalProjectLongDescription" class="project-long-description"></p>
+            <div class="project-modal-section">
+              <h3>Technologies</h3>
+              <div id="modalProjectTechs" class="tech-badges"></div>
+            </div>
+            <div class="project-modal-section">
+              <h3>Features</h3>
+              <ul id="modalProjectFeatures" class="project-features"></ul>
+            </div>
+            <div class="project-modal-actions">
+              <a id="modalProjectGithub" href="#" target="_blank" class="btn btn-secondary" aria-label="View on GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 ..405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.002 12.002 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View Code
+              </a>
+              <a id="modalProjectDemo" href="#" target="_blank" class="btn btn-primary" aria-label="View live demo">
+                View Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">Contact</p>
+        <h2>Have a project in mind? Let’s build something excellent.</h2>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Portfolio. All rights reserved.</p>
+     <div class="hero-socials">
+       <a href="https://www.instagram.com/bezadevelops" target="_blank">
+         <i class="fab fa-instagram"></i>
+       </a>
+       <a href="https://www.linkedin.com/in/bezadevelops"
+          target="_blank">
+         <i class="fab fa-linkedin"></i>
+       </a>
+       <a href="https://x.com/Bezadevelops"
+          target="_blank">
+         <i class="fab fa-x-twitter"></i>
+       </a>
+       <a href="https://github.com/Bezadev"
+          target="_blank">
+         <i class="fab fa-github"></i>
+       </a>
+       <a href="https://wa.me/2347025079284"
+          target="_blank">
+         <i class="fab fa-whatsapp"></i>
+       </a>
+     </div>
+  </footer>
+  <script>
+    // ============ Configuration ============
+    const API_BASE = location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+    const STORAGE_KEY = "portfolioServiceRequests";
+    
+    // ============ DOM Elements ============
+    const form = document.querySelector("#contactForm");
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const statusMessage = document.querySelector("#formStatus");
+    const projectsMetric = document.querySelector("#projectsMetric");
+    const projectCountElement = document.querySelector("#projectCount");
+    const projectsSection = document.querySelector("#projects");
+    const projectsGrid = document.querySelector("#projectsGrid");
+    const projectsEmpty = document.querySelector("#projectsEmpty");
+    const projectSearch = document.querySelector("#projectSearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectModal = document.querySelector("#projectModal");
+    const projectModalClose = document.querySelector(".project-modal-close");
+    const projectModalBackdrop = document.querySelector(".project-modal-backdrop");
+    
+    // ============ State ============
+    let filteredProjects = [];
+    let currentFilter = "all";
+    let currentSearchQuery = "";
+    
+    // ============ Projects Data (JavaScript Array) ============
+    const allProjects = [
+      {
+        id: "1704067200000",
+        title: "E-Commerce Platform",
+        description: "A modern e-commerce website built with React and Node.js, featuring real-time inventory management and payment processing.",
+        longDescription: "A full-stack e-commerce platform with user authentication, product browsing, shopping cart, and secure checkout. Features real-time inventory updates, order tracking, and admin dashboard for managing products and orders.",
+        image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80",
+        category: "Web apps, Ongoing...",
+        technologies: ["Html5", "Node.js", "PostgreSQL", "CSS3", "vanila.js"],
+        features: [
+          "User authentication and profiles",
+          "Product browsing and search",
+          "Shopping cart with real-time updates",
+          "Secure payment processing",
+          "Order tracking system",
+          "Admin dashboard"
+        ],
+        github_url: "https://github.com/Bezadev/",
+        demo_url: "https://ecommerce-demo.com",
+        featured: true
+      },
+      {
+        id: "1704153600000",
+        title: "Personal Blog",
+        description: "A sleek blogging platform with markdown support, dark mode, and SEO optimization.",
+        longDescription: "A high-performance blogging platform built with Next.js and TypeScript. Features include markdown editor, syntax highlighting, dark mode toggle, and automatic SEO optimization for better search visibility.",
+        image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80",
+        category: "Websites, Ongoing...",
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Markdown"],
+        features: [
+          "Markdown editor",
+          "Code syntax highlighting",
+          "Dark mode",
+          "SEO optimization",
+          "Social sharing",
+          "Comment system"
+        ],
+        github_url: "https://github.com/user/personal-blog",
+        demo_url: "https://blog-demo.com",
+        featured: false
+      },
+      {
+        id: "1704240000000",
+        title: "MovieApp",
+        description: "An anime inspired webapp for traillers.",
+        longDescription: "A simple API integrated app that displays movie information and trailers.",
+        image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba",
+        category: "Web Apps, API",
+        technologies: ["Vanila.js", "Node.js", "HTML5", "CSS3"],
+        features: [
+          "Free-time",
+          "Entertainment",
+          "Multiple genre",
+          "Anime",
+          "Shorts",
+          "trailers"
+        ],
+        github_url: "https://github.com/Bezadev/animemovieapp",
+        demo_url: "https://tasks-demo.com",
+        featured: true
+      }
+    ];
+    
+
+    // ============ Contact Form Handlers ============
+    const getRequests = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saveRequests = (requests) => localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+    
+    // ============ Load and display projects ============
+    const loadProjects = () => {
+      updateProjectCount();
+      applyFiltersAndSearch();
+    };
+    
+    /**
+     * Update the project count in the metric
+     */
+    const updateProjectCount = () => {
+      projectCountElement.textContent = allProjects.length;
+    };
+    
+    /**
+     * Render project cards
+     */
+    const renderProjectCards = (projects) => {
+      projectsGrid.innerHTML = "";
+      projectsEmpty.classList.add("is-hidden");
+      
+      if (projects.length === 0) {
+        projectsEmpty.textContent = "No projects match your search. Try adjusting your filters.";
+        projectsEmpty.classList.remove("is-hidden");
+        return;
+      }
+      
+      projects.forEach((project, index) => {
+        const card = createProjectCard(project);
+        projectsGrid.appendChild(card);
+      });
+    };
+    
+    /**
+     * Create a project card element
+     */
+    const createProjectCard = (project) => {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      
+      const techsHtml = project.technologies
+        ?.slice(0, 3)
+        .map(tech => `<span class="tech-badge">${tech}</span>`)
+        .join("") || "";
+      
+      const featuredBadge = project.featured 
+        ? '<span class="project-featured-badge">Featured</span>' 
+        : '';
+      
+      card.innerHTML = `
+        <div class="project-card-image">
+          <img src="${project.image}" alt="${project.title}" loading="lazy">
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-header">
+            <h3 class="project-card-title">${escapeHtml(project.title)}</h3>
+            ${featuredBadge}
+          </div>
+          ${project.category ? `<span class="project-card-category">${escapeHtml(project.category)}</span>` : ''}
+          <p class="project-card-description">${escapeHtml(project.description)}</p>
+          <div class="project-card-techs">${techsHtml}</div>
+        </div>
+      `;
+      
+      card.addEventListener("click", () => openProjectModal(project));
+      
+      return card;
+    };
+    
+    /**
+     * Escape HTML to prevent XSS
+     */
+    const escapeHtml = (text) => {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    };
+    
+    /**
+     * Apply search and filter to projects
+     */
+    const applyFiltersAndSearch = () => {
+      filteredProjects = allProjects.filter(project => {
+        // Apply search filter
+        const matchesSearch = currentSearchQuery === "" || 
+          project.title.toLowerCase().includes(currentSearchQuery.toLowerCase()) ||
+          project.description.toLowerCase().includes(currentSearchQuery.toLowerCase());
+        
+        // Apply category filter
+        const matchesFilter = currentFilter === "all" || 
+          (project.category && project.category.toLowerCase().replace(/\\s+/g, "-") === currentFilter) ||
+          (project.technologies && project.technologies.some(tech => tech.toLowerCase() === currentFilter));
+        
+        return matchesSearch && matchesFilter;
+      });
+      
+      renderProjectCards(filteredProjects);
+    };
+    
+    /**
+     * Open project details modal
+     */
+    const openProjectModal = (project) => {
+      document.querySelector("#modalProjectTitle").textContent = project.title;
+      document.querySelector("#modalProjectImage").src = project.image;
+      document.querySelector("#modalProjectImage").alt = project.title;
+      document.querySelector("#modalProjectLongDescription").textContent = 
+        project.longDescription || project.description;
+      
+      // Technologies
+      const techsContainer = document.querySelector("#modalProjectTechs");
+      techsContainer.innerHTML = (project.technologies || [])
+        .map(tech => `<span class="tech-badge">${escapeHtml(tech)}</span>`)
+        .join("");
+      
+      // Features
+      const featuresContainer = document.querySelector("#modalProjectFeatures");
+      if (project.features && Array.isArray(project.features)) {
+        featuresContainer.innerHTML = project.features
+          .map(feature => `<li>${escapeHtml(feature)}</li>`)
+          .join("");
+      } else {
+        featuresContainer.innerHTML = "";
+      }
+      
+      // Badges
+      const badgesContainer = document.querySelector("#modalProjectBadges");
+      badgesContainer.innerHTML = project.featured 
+        ? '<span class="project-featured-badge">Featured</span>' 
+        : '';
+      
+      // Links
+      const githubLink = document.querySelector("#modalProjectGithub");
+      const demoLink = document.querySelector("#modalProjectDemo");
+      
+      if (project.github_url) {
+        githubLink.href = project.github_url;
+        githubLink.style.display = "inline-flex";
+      } else {
+        githubLink.style.display = "none";
+      }
+      
+      if (project.demo_url) {
+        demoLink.href = project.demo_url;
+      } else {
+        demoLink.style.display = "none";
+      }
+      
+      projectModal.classList.remove("is-hidden");
+      projectModal.classList.add("is-visible");
+      document.body.style.overflow = "hidden";
+    };
+    
+    /*
+     Close project modal
+     */
+    const closeProjectModal = () => {
+      projectModal.classList.add("is-hidden");
+      projectModal.classList.remove("is-visible");
+      document.body.style.overflow = "";
+    };
+    
+    /*
+      Show projects section
+     */
+    const showProjectsSection = () => {
+      projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    
+    /**
+     * Handle project metric click
+     */
+    const handleProjectsMetricClick = () => {
+      showProjectsSection();
+    };
+    
+
+    // Experience date automation
+const startDate = new Date("2025-09-15");
+
+function updateExperience() {
+    const today = new Date();
+
+    let years = today.getFullYear() - startDate.getFullYear();
+    let months = today.getMonth() - startDate.getMonth();
+
+    if (today.getDate() < startDate.getDate()) {
+        months--;
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    let text = "";
+
+    if (years <= 0) {
+        text = `${months} mo${months !== 1 ? "s" : ""} +`;
+    } else {
+        text = `${years} yr${years !== 1 ? "s" : ""}`;
+
+        if (months > 0) {
+            text += ` ${months} mo`;
+        }
+
+        text += " +";
+    }
+
+    document.getElementById("experienceMetric").textContent = text;
+}
+
+updateExperience();
+    // ============ Event Listeners ============
+    
+    // Projects metric click
+    projectsMetric.addEventListener("click", handleProjectsMetricClick);
+    projectsMetric.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleProjectsMetricClick();
+      }
+    });
+    
+    // Search
+    projectSearch.addEventListener("input", (e) => {
+      currentSearchQuery = e.target.value.trim();
+      applyFiltersAndSearch();
+    });
+    
+    // Filters
+    // filterButtons.forEach(btn => {
+    //   btn.addEventListener("click", () => {
+    //     filterButtons.forEach(b => b.classList.remove("filter-active"));
+    //     btn.classList.add("filter-active");
+    //     currentFilter = btn.dataset.filter;
+    //     applyFiltersAndSearch();
+    //   });
+    // });
+    
+    // Modal close
+    projectModalClose.addEventListener("click", closeProjectModal);
+    projectModalBackdrop.addEventListener("click", closeProjectModal);
+    
+    // Close modal on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && projectModal.classList.contains("is-visible")) {
+        closeProjectModal();
+      }
+    });
+    
+    // ============ Contact Form Handler ============
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const request = {
+        id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name: formData.get("name").trim(),
+        email: formData.get("email").trim(),
+        message: formData.get("message").trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetch(`${API_BASE}/api/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(request)
+        });
+
+        if (!response.ok) {
+          throw new Error("Contact request failed");
+        }
+
+        form.reset();
+        statusMessage.textContent = "Message sent. I will get back to you soon.";
+      } catch (error) {
+        saveRequests([request, ...getRequests()]);
+        form.reset();
+        statusMessage.textContent = "Message saved, Server inactive.";
+      }
+    });
+    
+    // ============ Initialize ============
+    // Load initial project count
+    loadProjects();
+  </script>
+</body>
+</html>
